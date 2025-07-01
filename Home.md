@@ -24,7 +24,9 @@ Welcome to the ha-tools documentation! This wiki covers setup, configuration, an
    python src/setup_ha_tools.py
    ```
    - Prompts for your Home Assistant URL, API token, and preferred directories for config, automations, and scripts.
-   - Stores secrets/config in a secure user config directory (never in the project folder).
+   - Stores secrets/config in a hidden `.ha-tools-config/config.json` folder in the parent directory of your automations/scripts (never in the project folder).
+   - You can override the config location by setting the `HA_TOOLS_CONFIG_BASE` environment variable.
+   - The setup script will display the exact config path after setup.
    - Creates a default folder structure in `~/Documents/HA-Tools-Data` if you don't specify custom locations.
    - Validates your Home Assistant connection and token before saving.
 
@@ -34,8 +36,9 @@ Welcome to the ha-tools documentation! This wiki covers setup, configuration, an
    ```
 
 3. **Configuration is stored at:**
-   - macOS/Linux: `~/.config/ha-tools/config.json` (or `$XDG_CONFIG_HOME/ha-tools/config.json`)
-   - Windows: `%APPDATA%\ha-tools\config.json`
+   - By default: `.ha-tools-config/config.json` in the parent directory of your automations/scripts
+   - Or as set by the `HA_TOOLS_CONFIG_BASE` environment variable
+   - Never in the repo/project folder
 
 ---
 
@@ -167,13 +170,15 @@ python src/setup_ha_tools.py
 - Prompts for all required info
 - Validates connection and token
 - Creates default folders if needed
-- Stores config securely in user config directory
+- Stores config securely in a hidden `.ha-tools-config` folder in the parent directory of your automations/scripts (never in the project folder)
+- You can override the config location with the `HA_TOOLS_CONFIG_BASE` environment variable
 
 ---
 
 ## FAQ
 - **Where are my secrets/config stored?**
-  - Never in the project folder! Always in your user config directory (see above).
+  - By default, in `.ha-tools-config/config.json` in the parent directory of your automations/scripts (never in the project folder).
+  - You can override this location with the `HA_TOOLS_CONFIG_BASE` environment variable.
 - **How do I update my config?**
   - Re-run `python src/setup_ha_tools.py` at any time.
 - **How do I contribute?**
