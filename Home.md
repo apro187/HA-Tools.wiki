@@ -40,6 +40,21 @@ Welcome to the ha-tools documentation! This wiki covers setup, configuration, an
    - Or as set by the `HA_TOOLS_CONFIG_BASE` environment variable
    - Never in the repo/project folder
 
+**Config file structure:**
+The `config.json` file is a simple JSON object with the following keys:
+
+```json
+{
+  "HA_URL": "<your Home Assistant URL>",
+  "HA_TOKEN": "<your long-lived access token>",
+  "HA_PATH": "<path to your Home Assistant config directory>",
+  "AUTOMATIONS_DIR": "<path to your automations directory>",
+  "SCRIPTS_DIR": "<path to your scripts directory>"
+}
+```
+- All fields are set by the setup script and can be updated by re-running it.
+- `AUTOMATIONS_DIR` and `SCRIPTS_DIR` may be blank if you use default locations.
+
 ---
 
 ## Folder Structure
